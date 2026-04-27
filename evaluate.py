@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from src.data.data_loader import get_data_loaders
 from src.models.model import FashionCNN, load_model
+from src.utils.font_config import set_matplotlib_style
 
 def evaluate_model(model, test_loader, criterion, device, classes):
     """
@@ -115,6 +116,8 @@ def plot_confusion_matrix(results, classes, save_path=None):
     """
     绘制并保存混淆矩阵
     """
+    set_matplotlib_style()
+    
     cm = confusion_matrix(results['labels'], results['predictions'])
     
     plt.figure(figsize=(12, 10))
@@ -144,6 +147,8 @@ def plot_per_class_accuracy(results, classes, save_path=None):
     """
     绘制各类别准确率柱状图
     """
+    set_matplotlib_style()
+    
     accuracies = [results['per_class_accuracy'][cls] for cls in classes]
     
     plt.figure(figsize=(12, 6))

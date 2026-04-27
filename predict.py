@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from src.data.data_loader import get_single_image_transform, get_data_loaders
 from src.models.model import FashionCNN, load_model
+from src.utils.font_config import set_matplotlib_style
 
 CLASSES = [
     'T-shirt/top', 'Trouser', 'Pullover', 'Dress', 'Coat',
@@ -198,6 +199,8 @@ def visualize_prediction(image, result, true_label=None, save_path=None):
     """
     可视化预测结果
     """
+    set_matplotlib_style()
+    
     fig, axes = plt.subplots(1, 2, figsize=(12, 5))
     
     ax1 = axes[0]

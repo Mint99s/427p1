@@ -1,0 +1,20 @@
+{
+  "test_loss": 0.223939191532135,
+  "accuracy": 92.0,
+  "correct": 9200,
+  "total": 10000,
+  "per_class_accuracy": {
+    "T-shirt/top": 87.9,
+    "Trouser": 98.4,
+    "Pullover": 88.4,
+    "Dress": 94.6,
+    "Coat": 90.8,
+    "Sandal": 98.1,
+    "Shirt": 69.8,
+    "Sneaker": 97.3,
+    "Bag": 98.5,
+    "Ankle boot": 96.2
+  },
+  "inference_time": 1.1784026622772217,
+  "samples_per_second": 8486.063652194533
+}

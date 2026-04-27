@@ -6,7 +6,11 @@ from sklearn.manifold import TSNE
 from sklearn.decomposition import PCA
 import seaborn as sns
 import os
-import json
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+
+from src.utils.font_config import set_matplotlib_style, get_chinese_font_properties
 
 CLASSES = [
     'T-shirt/top', 'Trouser', 'Pullover', 'Dress', 'Coat',
@@ -20,13 +24,9 @@ CLASS_COLORS = [
 
 def set_plot_style():
     """
-    设置统一的绘图样式
+    设置统一的绘图样式（包含中文支持）
     """
-    plt.style.use('seaborn-v0_8-whitegrid')
-    plt.rcParams['font.sans-serif'] = ['SimHei', 'Arial', 'Microsoft YaHei']
-    plt.rcParams['axes.unicode_minus'] = False
-    plt.rcParams['figure.dpi'] = 100
-    plt.rcParams['savefig.dpi'] = 150
+    set_matplotlib_style()
 
 def plot_training_history(history, save_path=None, show=True):
     """
