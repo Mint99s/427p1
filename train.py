@@ -122,8 +122,7 @@ def train_model(config):
             optimizer,
             mode='min',
             factor=0.5,
-            patience=3,
-            verbose=True
+            patience=3
         )
     elif config['scheduler_type'] == 'cosine':
         scheduler = CosineAnnealingLR(
@@ -178,10 +177,16 @@ def train_model(config):
         print(f"本epoch耗时: {epoch_time:.2f}s")
         
         if scheduler is not None:
+            old_lr = optimizer.param_groups[0]['lr']
+            
             if config['scheduler_type'] == 'plateau':
                 scheduler.step(val_loss)
             else:
                 scheduler.step()
+            
+            new_lr = optimizer.param_groups[0]['lr']
+            if new_lr != old_lr:
+                print(f"-> 学习率已调整: {old_lr:.6f} -> {new_lr:.6f}")
         
         if val_acc > best_val_acc:
             best_val_acc = val_acc
